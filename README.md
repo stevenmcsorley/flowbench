@@ -8,6 +8,24 @@ Flowbench is a cross-platform desktop application for importing data, connecting
 
 *A real Flowbench session showing a connected customer and orders workflow, its selected Join configuration, execution results and the AI dock.*
 
+## Explore the application in a few minutes
+
+- [Download a desktop release](https://github.com/stevenmcsorley/flowbench/releases), or open the [monthly sales example](examples/sales/monthly_sales.flow.json) to see an end-to-end join and aggregation.
+- [Review the desktop architecture](docs/DESKTOP.md) and [AI controls](docs/FLOWBENCH_AI.md).
+- [Inspect the implementation ledger](docs/COVERAGE.md) and [acceptance evidence](docs/FULL_ACCEPTANCE.md). These distinguish supported operations from unfinished compatibility work.
+
+### Architecture
+
+```mermaid
+flowchart LR
+  U["React + TypeScript canvas and AI dock"] --> R["JSON-RPC boundary"]
+  R --> E["Python flowengine"]
+  E --> D["Files and database connectors"]
+  E --> O["Run results, diagnostics and exports"]
+```
+
+The Tauri desktop shell launches the local Python engine as a sidecar. The UI and AI workspace share the same workflow and execution interface, so results remain inspectable rather than being inferred from a model's response. The browser test harness uses the same engine over loopback HTTP.
+
 ## What you can do
 
 - **Create visual workflows:** search the categorized tool catalogue, add nodes to the canvas, connect typed anchors and configure tools in the inspector.
